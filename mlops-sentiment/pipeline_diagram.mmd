@@ -1,0 +1,12 @@
+%% pipeline_diagram.mmd
+flowchart LR
+  A[Data (IMDB sample / external)] --> B[Preprocessing]
+  B --> C[Training (TF-IDF + LR)]
+  C --> D[W&B: Experiments + Artifacts]
+  D --> E[Model Registry]
+  E --> F[CI: GitHub Actions]
+  F --> G[Build & Deploy Containers]
+  G --> H[Cloud Run Backend]
+  H --> I[Frontend (Streamlit)]
+  I -->|POST /predict| H
+  H -->|logs| D
